@@ -1,0 +1,28 @@
+{% extends "myapp/base_auth.html" %}
+
+{% block title %}Create account{% endblock %}
+
+{% block content %}
+<header class="form-heading">
+    <p class="eyebrow">GET STARTED</p>
+    <h1>Create your account</h1>
+    <p class="subtitle">Set up your account in just a few steps.</p>
+</header>
+
+<form method="post" class="auth-form">
+    {% csrf_token %}
+    {% for field in form %}
+        <div class="field">
+            <label for="{{ field.id_for_label }}">
+                {% if field.name == "name" %}Name{% elif field.name == "email" %}Email address{% else %}Password{% endif %}
+            </label>
+            {{ field }}
+            {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+    {% endfor %}
+    <p class="password-hint">Use a strong password that’s at least 8 characters.</p>
+    <button class="primary-button" type="submit">Create account <span aria-hidden="true">→</span></button>
+</form>
+
+<p class="form-footer">Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+{% endblock %}

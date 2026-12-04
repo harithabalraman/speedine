@@ -1,0 +1,21 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Welcome{% endblock %} | Speedline</title>
+    <link rel="stylesheet" href="{% static 'myapp/auth.css' %}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="auth-card">
+            <a class="brand" href="{% url 'welcome' %}" aria-label="Speedline home">
+                <img class="brand-logo" src="{% static 'myapp/speedline-logo.png' %}" alt="Speedline for busy moms">
+            </a>
+            {% block content %}{% endblock %}
+        </section>
+        <p class="page-note">Good food, ready to share.</p>
+    </main>
+</body>
+</html>

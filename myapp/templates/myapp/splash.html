@@ -1,0 +1,24 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Discover Speedline spice blends made for busy days and shared meals.">
+    <title>Welcome to Speedline</title>
+    <link rel="stylesheet" href="{% static 'myapp/site.css' %}">
+</head>
+<body class="splash-body">
+    <main class="splash-screen">
+        <div class="splash-content">
+            <img class="splash-logo" src="{% static 'myapp/speedline-logo.png' %}" alt="Speedline for busy moms">
+            <p class="splash-kicker">FAST, FRESH FLAVOR FOR BUSY DAYS</p>
+            <h1>Make every meal<br>feel like home.</h1>
+            <p class="splash-copy">Find easy-to-love spice blends and bring something delicious to the table.</p>
+            <a class="splash-cta" href="{% url 'login' %}">Sign in to browse <span aria-hidden="true">→</span></a>
+        </div>
+        <span class="splash-decoration splash-decoration-one" aria-hidden="true">✦</span>
+        <span class="splash-decoration splash-decoration-two" aria-hidden="true">✳</span>
+    </main>
+</body>
+</html>
