@@ -73,7 +73,7 @@ def _get_cart(request):
 
 
 def welcome_view(request):
-    return render(request, "myapp/index.html")
+    return render(request, "myapp/splash.html")
 
 
 def about_view(request):
@@ -148,7 +148,7 @@ def home_view(request):
     ]
     return render(
         request,
-        "myapp/shop.html",
+        "myapp/index.html",
         {
             "products": PRODUCTS,
             "cart_items": cart_items,
