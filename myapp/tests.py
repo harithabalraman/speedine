@@ -80,6 +80,7 @@ class AuthenticationPageTests(TestCase):
         response = self.client.get(reverse("welcome"))
 
         self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "myapp/index.html")
         self.assertContains(response, "Sign in to browse")
         self.assertContains(response, "speedline-logo.png")
         self.assertContains(response, reverse("login"))
